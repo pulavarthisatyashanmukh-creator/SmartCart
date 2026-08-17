@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products – SmartCart</title>
+  <meta name="description" content="Browse SmartCart's curated product catalog across Electronics, Accessories, Home, Stationery and Gifts." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="SmartCart home">
+        <div class="logo-icon">🛒</div>
+        <em>Smart</em><strong>Cart</strong>
+      </a>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks" role="list">
+        <li><a href="index.html">🏠 Home</a></li>
+        <li><a href="products.html" class="active">🛍️ Products</a></li>
+        <li><a href="cart.html" class="nav-cart-btn">
+          🛒 Cart <span class="cart-count" id="cartCount" aria-label="items in cart">0</span>
+        </a></li>
+        <li><a href="dashboard.html">📊 Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ========== PAGE HEADER ========== -->
+  <header class="page-header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Products</span>
+      </nav>
+      <h1>Product Catalog</h1>
+      <p>Browse 20 curated products — add items to your cart to explore co-purchase recommendations.</p>
+    </div>
+  </header>
+
+  <!-- ========== SEARCH & FILTER TOOLBAR ========== -->
+  <div class="toolbar" role="search">
+    <div class="container toolbar-inner">
+
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search products…"
+          autocomplete="off"
+          aria-label="Search products"
+        />
+      </div>
+
+      <div class="filter-tabs" role="tablist" aria-label="Category filter">
+        <button class="filter-tab active" data-category="All"         role="tab" aria-selected="true">All</button>
+        <button class="filter-tab"        data-category="Electronics" role="tab" aria-selected="false">🎧 Electronics</button>
+        <button class="filter-tab"        data-category="Accessories" role="tab" aria-selected="false">💼 Accessories</button>
+        <button class="filter-tab"        data-category="Home"        role="tab" aria-selected="false">🏠 Home</button>
+        <button class="filter-tab"        data-category="Stationery"  role="tab" aria-selected="false">🖊️ Stationery</button>
+        <button class="filter-tab"        data-category="Gifts"       role="tab" aria-selected="false">🎁 Gifts</button>
+      </div>
+
+      <span class="results-count" id="resultsCount" aria-live="polite">20 products</span>
+
+    </div>
+  </div>
+
+  <!-- ========== PRODUCTS GRID ========== -->
+  <main class="products-section" id="mainContent">
+    <div class="container">
+      <div class="products-grid" id="productsGrid" aria-label="Product listings">
+        <!-- Products are injected by script.js -->
+        <div class="empty-state" style="grid-column:1/-1">
+          <div class="empty-icon">⏳</div>
+          <h3>Loading products…</h3>
+          <p>Please wait a moment.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="nav-logo" aria-hidden="true">
+            <div class="logo-icon">🛒</div>
+            <em>Smart</em><strong>Cart</strong>
+          </div>
+          <p>
+            An IBM case study prototype exploring e-commerce market basket analysis
+            and the Apriori algorithm for intelligent product recommendations.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Prototype</h4>
+          <ul>
+            <li><a href="#">Stage 1 – Frontend</a></li>
+            <li><a href="#">Stage 2 – Algorithm (upcoming)</a></li>
+            <li><a href="#">Stage 3 – Integration (upcoming)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2024 SmartCart — IBM Case Study Prototype. All rights reserved.</span>
+        <span>Built with HTML · CSS · Vanilla JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

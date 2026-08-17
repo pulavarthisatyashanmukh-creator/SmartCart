@@ -1,0 +1,29 @@
+{
+  "query_product": "GREEN REGENCY TEACUP AND SAUCER",
+  "top_n": 3,
+  "recommendations": [
+    {
+      "product": "GREEN REGENCY TEACUP AND SAUCER",
+      "recommended_product": "PINK REGENCY TEACUP AND SAUCER",
+      "support": 0.0273,
+      "confidence": 0.7029,
+      "lift": 18.041
+    },
+    {
+      "product": "GREEN REGENCY TEACUP AND SAUCER",
+      "recommended_product": "ROSES REGENCY TEACUP AND SAUCER",
+      "support": 0.0273,
+      "confidence": 0.5279,
+      "lift": 17.4535
+    },
+    {
+      "product": "GREEN REGENCY TEACUP AND SAUCER",
+      "recommended_product": "REGENCY CAKESTAND 3 TIER",
+      "support": 0.0252,
+      "confidence": 0.4871,
+      "lift": 5.2092
+    }
+  ],
+  "rules_source": "D:\\Smart_cart\\data\\association_rules.csv",
+  "note": "Results derived from Apriori association rules on the Online Retail dataset."
+}

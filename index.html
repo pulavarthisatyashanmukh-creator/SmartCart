@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartCart – AI-Powered Co-Purchase Recommendation Engine</title>
+  <meta name="description" content="SmartCart uses market basket analysis and the Apriori algorithm to deliver smart product recommendations. An IBM case study prototype." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="SmartCart home">
+        <div class="logo-icon">🛒</div>
+        <em>Smart</em><strong>Cart</strong>
+      </a>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks" role="list">
+        <li><a href="index.html"     class="active">🏠 Home</a></li>
+        <li><a href="products.html">🛍️ Products</a></li>
+        <li><a href="cart.html"     class="nav-cart-btn">
+          🛒 Cart <span class="cart-count" id="cartCount" aria-label="items in cart">0</span>
+        </a></li>
+        <li><a href="dashboard.html">📊 Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" aria-labelledby="heroHeading">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <div class="hero-badge">🔬 IBM Case Study Prototype</div>
+        <h1 id="heroHeading">
+          Smart Shopping,<br />
+          <span>Powered by Data</span>
+        </h1>
+        <p class="hero-desc">
+          SmartCart applies market basket analysis and the Apriori algorithm to discover
+          hidden co-purchase patterns — delivering intelligent product recommendations
+          that feel genuinely helpful.
+        </p>
+        <div class="hero-actions">
+          <a href="products.html" class="btn btn-lg btn-hero-primary">🛍️ Explore Products</a>
+          <a href="dashboard.html" class="btn btn-lg btn-hero-outline">📊 View Dashboard</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-card-stack">
+          <div class="hero-stat-card hsc-main">
+            <h3>21</h3>
+            <p>Curated Products</p>
+          </div>
+          <div class="hero-stat-card hsc-left">
+            <h3>MBA</h3>
+            <p>Algorithm Ready</p>
+          </div>
+          <div class="hero-stat-card hsc-right">
+            <h3>5+</h3>
+            <p>Categories</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MARKET BASKET ANALYSIS ========== -->
+  <section class="mba-section" aria-labelledby="mbaHeading">
+    <div class="container">
+      <div class="mba-grid">
+        <div class="mba-text">
+          <h2 id="mbaHeading" class="section-title">What is Market Basket Analysis?</h2>
+          <p>
+            Market Basket Analysis (MBA) is a data mining technique that identifies products
+            frequently purchased together. By studying transaction history, it reveals
+            co-purchase relationships that aren't obvious at first glance.
+          </p>
+          <p>
+            The <strong>Apriori algorithm</strong> lies at the heart of this approach. It mines
+            frequent itemsets and generates association rules, quantified by three key
+            metrics: <em>Support</em>, <em>Confidence</em>, and <em>Lift</em>.
+          </p>
+          <div class="mba-highlights">
+            <div class="mba-highlight-item">
+              <span class="icon">📈</span>
+              <span>Increase average order value through smart cross-selling</span>
+            </div>
+            <div class="mba-highlight-item">
+              <span class="icon">🎯</span>
+              <span>Surface relevant recommendations at the right moment</span>
+            </div>
+            <div class="mba-highlight-item">
+              <span class="icon">🔒</span>
+              <span>Privacy-safe — analysis runs on aggregated transaction patterns</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mba-visual" aria-hidden="true">
+          <div class="metric-row">
+            <div class="metric-icon">📊</div>
+            <div class="metric-info">
+              <div class="metric-label">Support</div>
+              <div class="metric-value">How often items appear together</div>
+            </div>
+            <div class="metric-bar-wrap"><div class="metric-bar" data-width="72%"></div></div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-icon">🎯</div>
+            <div class="metric-info">
+              <div class="metric-label">Confidence</div>
+              <div class="metric-value">Rule reliability strength</div>
+            </div>
+            <div class="metric-bar-wrap"><div class="metric-bar" data-width="85%"></div></div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-icon">🚀</div>
+            <div class="metric-info">
+              <div class="metric-label">Lift</div>
+              <div class="metric-value">Better than random chance</div>
+            </div>
+            <div class="metric-bar-wrap"><div class="metric-bar" data-width="60%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FEATURE CARDS ========== -->
+  <section class="features-section" aria-labelledby="featuresHeading">
+    <div class="container">
+      <div class="text-center">
+        <h2 id="featuresHeading" class="section-title">How SmartCart Works</h2>
+        <p class="section-subtitle">Three pillars that power intelligent e-commerce recommendations.</p>
+      </div>
+
+      <div class="features-grid">
+
+        <article class="feature-card">
+          <div class="feature-icon icon-blue" aria-hidden="true">🔗</div>
+          <h3>Co-Purchase Analysis</h3>
+          <p>
+            SmartCart scans thousands of transaction records to detect which products
+            are regularly bought together — building a real co-purchase graph from
+            your data, not guesswork.
+          </p>
+          <span class="feature-tag">→ Apriori Algorithm</span>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon icon-green" aria-hidden="true">💡</div>
+          <h3>Smart Recommendations</h3>
+          <p>
+            Association rules derived from frequent itemsets power the recommendation
+            engine. Products are suggested based on statistically proven co-purchase
+            patterns — relevant, timely, and non-intrusive.
+          </p>
+          <span class="feature-tag">→ Association Rules</span>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon icon-purple" aria-hidden="true">📊</div>
+          <h3>Data-Driven Insights</h3>
+          <p>
+            The Dashboard exposes Support, Confidence, and Lift metrics for each
+            discovered rule, giving business analysts clear, interpretable evidence
+            behind every recommendation.
+          </p>
+          <span class="feature-tag">→ Live Dashboard</span>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="nav-logo" aria-hidden="true">
+            <div class="logo-icon">🛒</div>
+            <em>Smart</em><strong>Cart</strong>
+          </div>
+          <p>
+            An IBM case study prototype exploring e-commerce market basket analysis
+            and the Apriori algorithm for intelligent product recommendations.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Prototype</h4>
+          <ul>
+            <li><a href="#">Stage 1 – Frontend</a></li>
+            <li><a href="#">Stage 2 – Algorithm (upcoming)</a></li>
+            <li><a href="#">Stage 3 – Integration (upcoming)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2024 SmartCart — IBM Case Study Prototype. All rights reserved.</span>
+        <span>Built with HTML · CSS · Vanilla JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

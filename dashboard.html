@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – SmartCart</title>
+  <meta name="description" content="SmartCart analytics dashboard showing real Apriori results from the Online Retail dataset: 19,960 transactions, 400 frequent itemsets, 184 association rules." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="SmartCart home">
+        <div class="logo-icon">🛒</div>
+        <em>Smart</em><strong>Cart</strong>
+      </a>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks" role="list">
+        <li><a href="index.html">🏠 Home</a></li>
+        <li><a href="products.html">🛍️ Products</a></li>
+        <li><a href="cart.html" class="nav-cart-btn">
+          🛒 Cart <span class="cart-count" id="cartCount" aria-label="items in cart">0</span>
+        </a></li>
+        <li><a href="dashboard.html" class="active">📊 Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ========== PAGE HEADER ========== -->
+  <header class="page-header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Dashboard</span>
+      </nav>
+      <h1>Analytics Dashboard</h1>
+      <p>
+        Real market basket analysis results — mined from the
+        <strong>Online Retail dataset</strong> using the Apriori algorithm
+        with min_support&nbsp;=&nbsp;0.02, min_confidence&nbsp;=&nbsp;0.30.
+      </p>
+    </div>
+  </header>
+
+  <!-- ========== DASHBOARD SECTION ========== -->
+  <main class="dashboard-section" id="mainContent">
+    <div class="container">
+
+      <!-- ===== STAT CARDS ===== -->
+      <section aria-labelledby="statsHeading">
+        <h2 id="statsHeading" class="visually-hidden">Key Statistics</h2>
+        <div class="stats-grid">
+
+          <div class="stat-card blue" id="cardTransactions">
+            <div class="stat-icon" aria-hidden="true">🧾</div>
+            <div class="stat-value" id="statTransactions">19,960</div>
+            <div class="stat-label">Transactions</div>
+            <div class="stat-note">Cleaned Online Retail dataset</div>
+          </div>
+
+          <div class="stat-card green" id="cardProducts">
+            <div class="stat-icon" aria-hidden="true">🛍️</div>
+            <div class="stat-value" id="statProducts">4,026</div>
+            <div class="stat-label">Unique Products</div>
+            <div class="stat-note">Distinct product descriptions</div>
+          </div>
+
+          <div class="stat-card orange" id="cardItemsets">
+            <div class="stat-icon" aria-hidden="true">🔗</div>
+            <div class="stat-value" id="statItemsets">400</div>
+            <div class="stat-label">Frequent Itemsets</div>
+            <div class="stat-note">min_support ≥ 2%</div>
+          </div>
+
+          <div class="stat-card purple" id="cardRules">
+            <div class="stat-icon" aria-hidden="true">📐</div>
+            <div class="stat-value" id="statRules">184</div>
+            <div class="stat-label">Association Rules</div>
+            <div class="stat-note">min_confidence ≥ 30%</div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===== ALGORITHM PARAMS STRIP ===== -->
+      <section class="algo-params-strip" aria-label="Algorithm parameters">
+        <div class="algo-param">
+          <span class="algo-param-label">Algorithm</span>
+          <span class="algo-param-value">Apriori (mlxtend)</span>
+        </div>
+        <div class="algo-param">
+          <span class="algo-param-label">Dataset</span>
+          <span class="algo-param-value">Online Retail (UCI ML)</span>
+        </div>
+        <div class="algo-param">
+          <span class="algo-param-label">Min Support</span>
+          <span class="algo-param-value">2%</span>
+        </div>
+        <div class="algo-param">
+          <span class="algo-param-label">Min Confidence</span>
+          <span class="algo-param-value">30%</span>
+        </div>
+        <div class="algo-param">
+          <span class="algo-param-label">Rows (raw)</span>
+          <span class="algo-param-value">541,909</span>
+        </div>
+        <div class="algo-param">
+          <span class="algo-param-label">Rows (cleaned)</span>
+          <span class="algo-param-value">524,878</span>
+        </div>
+      </section>
+
+      <!-- ===== MAIN LAYOUT ===== -->
+      <div class="dashboard-layout">
+
+        <!-- Left: Top 10 Rules Table + Chart -->
+        <section aria-labelledby="assocHeading" style="min-width:0;">
+
+          <!-- Top 10 Rules Table -->
+          <div class="panel" style="margin-bottom:1.5rem;">
+            <div class="panel-header">
+              <h3 id="assocHeading">Top 10 Association Rules</h3>
+              <span class="badge-live">Sorted by Lift ↓</span>
+            </div>
+            <div class="panel-body" style="overflow-x:auto; padding:0;">
+              <table class="rules-table" id="rulesTable" aria-label="Top 10 association rules by lift">
+                <thead>
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Product (Antecedent)</th>
+                    <th scope="col">Recommended Product (Consequent)</th>
+                    <th scope="col">Support</th>
+                    <th scope="col">Confidence</th>
+                    <th scope="col">Lift ↓</th>
+                  </tr>
+                </thead>
+                <tbody id="rulesTableBody">
+                  <tr><td colspan="6" class="table-loading">⏳ Loading rules…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Bar Chart -->
+          <div class="panel">
+            <div class="panel-header">
+              <h3 id="chartHeading">Strongest Product Associations</h3>
+              <span class="badge-live">Top 8 · Lift score</span>
+            </div>
+            <div class="panel-body">
+              <p class="chart-caption">
+                Each bar shows the <strong>lift score</strong> of the rule —
+                how much more likely two products are bought together versus independently.
+                A lift &gt; 1 is a positive association; the higher, the stronger.
+              </p>
+              <div class="chart-wrap" style="position:relative; height:320px;">
+                <canvas id="liftChart" aria-label="Bar chart of top 8 association rules by lift" role="img"></canvas>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Right: Metric Definitions + Info -->
+        <aside aria-labelledby="metricsHeading">
+          <h3 id="metricsHeading" class="visually-hidden">Metric Definitions</h3>
+          <div class="side-panel-stack">
+
+            <!-- Support -->
+            <div class="metric-detail-card" aria-labelledby="supportHeading">
+              <h4 id="supportHeading">📊 Support</h4>
+              <p class="metric-desc">
+                The proportion of transactions containing a specific itemset.
+                Higher support = more frequent pattern.
+              </p>
+              <div class="metric-live-value">
+                <span class="live-val" id="avgSupport">—</span>
+                <span class="live-label">Avg across 184 rules</span>
+              </div>
+            </div>
+
+            <!-- Confidence -->
+            <div class="metric-detail-card" aria-labelledby="confHeading">
+              <h4 id="confHeading">🎯 Confidence</h4>
+              <p class="metric-desc">
+                Given product A is purchased, the probability that product B is also purchased.
+                High confidence = strong recommendation signal.
+              </p>
+              <div class="metric-live-value">
+                <span class="live-val" id="avgConfidence">—</span>
+                <span class="live-label">Avg across 184 rules</span>
+              </div>
+            </div>
+
+            <!-- Lift -->
+            <div class="metric-detail-card" aria-labelledby="liftHeading">
+              <h4 id="liftHeading">🚀 Lift</h4>
+              <p class="metric-desc">
+                The ratio of observed co-occurrence to expected if items were independent.
+                Lift &gt; 1 indicates positive association.
+              </p>
+              <div class="metric-live-value">
+                <span class="live-val" id="maxLift">—</span>
+                <span class="live-label">Highest lift rule</span>
+              </div>
+            </div>
+
+            <!-- Stage info -->
+            <div class="info-box" role="note" aria-labelledby="stageInfoHeading">
+              <h4 id="stageInfoHeading">✅ Stage 7 — Live Dashboard</h4>
+              <p>
+                All statistics and association rules shown here are computed from the
+                <strong>real Online Retail dataset</strong> using the Apriori algorithm
+                (mlxtend). No values are hard-coded or estimated.
+              </p>
+              <p style="margin-top:0.5rem; font-size:0.8rem; color:var(--text-muted);">
+                Data source: UCI Machine Learning Repository — Online Retail dataset.
+              </p>
+            </div>
+
+          </div>
+        </aside>
+
+      </div><!-- /dashboard-layout -->
+
+    </div><!-- /container -->
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="nav-logo" aria-hidden="true">
+            <div class="logo-icon">🛒</div>
+            <em>Smart</em><strong>Cart</strong>
+          </div>
+          <p>
+            An IBM case study prototype exploring e-commerce market basket analysis
+            and the Apriori algorithm for intelligent product recommendations.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Stages</h4>
+          <ul>
+            <li>Stage 1–2 – Frontend &amp; Catalog</li>
+            <li>Stage 3 – Data Cleaning</li>
+            <li>Stage 4 – Apriori Mining</li>
+            <li>Stage 5 – Recommendations</li>
+            <li>Stage 6 – Live Recs in Cart</li>
+            <li>Stage 7 – Analytics Dashboard</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2024 SmartCart — IBM Case Study Prototype. All rights reserved.</span>
+        <span>Built with HTML · CSS · Vanilla JS · Chart.js</span>
+      </div>
+    </div>
+  </footer>
+
+  <style>
+    .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+  </style>
+
+  <script src="script.js"></script>
+</body>
+</html>
